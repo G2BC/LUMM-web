@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { ScientificName } from "@/components/scientific-name";
 
 interface SimilarSpeciesProps {
   similarSpecies: Array<{ id: number | string; name?: string; label?: string }> | undefined;
@@ -29,7 +30,7 @@ export const SimilarSpecies = ({ similarSpecies, locale }: SimilarSpeciesProps) 
               rel="noopener noreferrer"
               className="text-primary/80 underline underline-offset-2 hover:text-primary"
             >
-              {label}
+              <ScientificName name={label} />
             </Link>
             {index < normalizedSimilarSpecies.length - 1 ? ", " : ""}
           </span>

@@ -8,6 +8,7 @@ import { getPhotoUrl } from "@/pages/species/utils";
 import { getCountryName } from "@/lib/country-names";
 import { ConservationStatusIcon } from "@/components/conservation-status-icon";
 import { CountryTypeIcon } from "@/components/country-type-icon";
+import { ScientificName } from "@/components/scientific-name";
 
 export function SpecieCard(props: ISpecie) {
   const { t } = useTranslation();
@@ -56,8 +57,8 @@ export function SpecieCard(props: ISpecie) {
           <CardFooter className="p-4 h-[110px] min-h-[110px]">
             <div className="flex w-full items-stretch flex-col justify-between">
               <div className="min-w-0">
-                <CardTitle className="font-bold leading-[22px] italic line-clamp-1">
-                  {props.scientific_name}
+                <CardTitle className="font-bold leading-[22px] line-clamp-1">
+                  <ScientificName name={props.scientific_name} />
                 </CardTitle>
                 <CardDescription className="font-light text-sm">{props.lineage}</CardDescription>
               </div>

@@ -4,6 +4,7 @@ import { parseClassification, splitTaxonName, taxonomyLabels } from "../utils";
 import type { ISpecie } from "@/api/species/types/ISpecie";
 import { BookOpenText } from "lucide-react";
 import { getCountryName } from "@/lib/country-names";
+import { ScientificName } from "@/components/scientific-name";
 
 interface TaxonomyCardProps {
   show: boolean;
@@ -17,7 +18,19 @@ interface TaxonomyCardProps {
   species: ISpecie | null;
 }
 
-type TaxonomyRow = { label: string; value: string; level: number; italicValue: boolean };
+type TaxonomyRow = { label: string; value: string; level: number; isName: boolean };
+
+function renderName(row: TaxonomyRow) {
+  // Synonyms come from MycoBank as one "Name Author [MB#n]" entry per line.
+  const lines = row.value
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (lines.length <= 1) return <ScientificName name={row.value} />;
+  return lines.map((line, index) => (
+    <ScientificName key={`${index}-${line}`} name={line} className="block" />
+  ));
+}
 
 export function TaxonomyCard({
   show,
@@ -47,62 +60,62 @@ export function TaxonomyCard({
         label: t(label),
         value: isGenus ? speciesNames.genus || item : item,
         level: index,
-        italicValue: isGenus,
+        isName: isGenus,
       };
     })
     .concat({
       label: t("species_page.taxonomy.section"),
       value: species.section || "",
       level: 6,
-      italicValue: true,
+      isName: true,
     })
     .concat({
       label: t("species_page.taxonomy.epithet"),
       value: speciesNames.epithet || "",
       level: 7,
-      italicValue: true,
+      isName: true,
     })
     .concat({
       label: t("species_page.taxonomy.infraspecific_taxon"),
       value: speciesNames.infraspecific_taxon || "",
       level: 8,
-      italicValue: false,
+      isName: true,
     })
     .concat({
       label: t("species_page.taxonomy.authors"),
       value: species?.taxonomy?.authors || "",
       level: 0,
-      italicValue: false,
+      isName: false,
     })
     .concat({
       label: t("species_page.taxonomy.year_of_publication"),
       value: species?.taxonomy?.years_of_effective_publication || "",
       level: 0,
-      italicValue: false,
+      isName: false,
     })
     .concat({
       label: t("species_page.taxonomy.basionym"),
       value: species?.taxonomy?.basionym || "",
       level: 0,
-      italicValue: false,
+      isName: true,
     })
     .concat({
       label: t("species_page.taxonomy.synonyms"),
       value: species?.taxonomy?.synonyms || "",
       level: 0,
-      italicValue: false,
+      isName: true,
     })
     .concat({
       label: t("species_page.taxonomy.type_country"),
       value: getCountryName(species?.type_country, i18n.language),
       level: 0,
-      italicValue: false,
+      isName: false,
     })
     .concat({
       label: t("species_page.taxonomy.lineage"),
       value: species?.lineage || "",
       level: 0,
-      italicValue: false,
+      isName: false,
     })
     .filter((item): item is TaxonomyRow => Boolean(item && item.label));
 
@@ -132,10 +145,8 @@ export function TaxonomyCard({
                     {row.level > 0 ? <span className="text-white/45">↳</span> : null}
                     <p className={rowLabelClass}>{row.label}</p>
                   </div>
-                  <p
-                    className={`${rowValueClass} ${row.italicValue ? "italic" : ""} ${isLong ? "" : "max-w-[65%] text-right"}`}
-                  >
-                    {row.value}
+                  <p className={`${rowValueClass} ${isLong ? "" : "max-w-[65%] text-right"}`}>
+                    {row.isName ? renderName(row) : row.value}
                   </p>
                 </div>
               );

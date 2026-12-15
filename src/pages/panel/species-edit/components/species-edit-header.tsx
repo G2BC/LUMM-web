@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { ScientificName } from "@/components/scientific-name";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -48,7 +49,9 @@ export function SpeciesEditHeader({
   return (
     <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
       <div>
-        <h2 className="text-2xl font-semibold text-slate-900 italic">{scientificName}</h2>
+        <h2 className="text-2xl font-semibold text-slate-900">
+          <ScientificName name={scientificName} />
+        </h2>
         <p className="mt-1 text-sm text-slate-600">{subtitle}</p>
       </div>
       <div className="flex w-full flex-col gap-2 md:w-auto md:flex-row">

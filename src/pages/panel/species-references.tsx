@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { ScientificName } from "@/components/scientific-name";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -50,7 +51,12 @@ export default function PanelSpeciesReferencesPage() {
         <div>
           <h2 className="text-2xl font-semibold">{t("panel_page.species_references_title")}</h2>
           <p className="mt-1 text-slate-600">
-            {t("panel_page.species_references_subtitle")} <em>{speciesTitle}</em>
+            {t("panel_page.species_references_subtitle")}{" "}
+            {speciesData?.scientific_name ? (
+              <ScientificName name={speciesData.scientific_name} />
+            ) : (
+              speciesTitle
+            )}
           </p>
         </div>
         <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:justify-end">

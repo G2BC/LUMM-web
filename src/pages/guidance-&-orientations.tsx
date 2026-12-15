@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 
 export default function GuidancePage() {
   const { t } = useTranslation();
@@ -143,7 +143,9 @@ export default function GuidancePage() {
                   <h4 className="font-medium mb-2">{t("guidance.sec4.host_title")}</h4>
                   <div className="space-y-2 text-lg leading-relaxed">
                     <p>{t("guidance.sec4.host1")}</p>
-                    <p className="italic">{t("guidance.sec4.host2")}</p>
+                    <p className="italic">
+                      <Trans i18nKey="guidance.sec4.host2" components={{ italic: <i /> }} />
+                    </p>
                   </div>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
+import { ScientificName } from "@/components/scientific-name";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { SpeciesPhotosGallery } from "./components/species-photos-gallery";
 import { SpeciesPhotosUpload } from "./components/species-photos-upload";
@@ -47,7 +48,18 @@ export default function PanelSpeciesPhotosPage() {
         <div>
           <h2 className="text-2xl font-semibold">{t("panel_page.species_photos_title")}</h2>
           <p className="mt-1 text-slate-600">
-            {t("panel_page.species_photos_subtitle", { species: speciesTitle })}
+            <Trans
+              i18nKey="panel_page.species_photos_subtitle"
+              values={{ species: speciesTitle }}
+              components={{
+                // The "#slug" fallback is not a taxon name, so it stays roman.
+                italic: speciesData?.scientific_name ? (
+                  <ScientificName name={speciesData.scientific_name} />
+                ) : (
+                  <span />
+                ),
+              }}
+            />
           </p>
         </div>
         <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:justify-end">

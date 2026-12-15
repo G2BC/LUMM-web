@@ -3,6 +3,7 @@ import { speciesKeys } from "@/api/query-keys";
 import type { ISpecie } from "@/api/species/types/ISpecie";
 import specieCardDefault from "@/assets/specie-card-default.webp";
 import { Button } from "@/components/ui/button";
+import { ScientificName } from "@/components/scientific-name";
 import { Input } from "@/components/ui/input";
 import { DEFAULT_LOCALE } from "@/lib/lang";
 import { SpeciesActionsMenu } from "@/pages/panel/components/species-actions-menu";
@@ -202,7 +203,7 @@ export default function PanelSpeciesPage() {
                             rel="noopener noreferrer"
                             className="font-medium text-slate-900 hover:underline"
                           >
-                            {item.scientific_name}
+                            <ScientificName name={item.scientific_name} />
                           </Link>
                         </div>
                       </td>
@@ -259,7 +260,7 @@ export default function PanelSpeciesPage() {
                       rel="noopener noreferrer"
                       className="font-semibold text-slate-900 hover:underline"
                     >
-                      {item.scientific_name}
+                      <ScientificName name={item.scientific_name} />
                     </Link>
                   </div>
                   <p className="mt-1 text-sm text-slate-600">

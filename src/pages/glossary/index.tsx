@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import AlphabetNavigation from "./AlphabetNavigation";
 import { GLOSSARY_TERMS } from "./terms";
 import { useState, useEffect, useRef } from "react";
@@ -116,7 +116,10 @@ export default function GlossaryPage() {
                     </div>
 
                     <p className="text-lg leading-relaxed text-gray-300 ml-0 md:ml-4">
-                      {t(`glossary_page.${item.definition}`)}
+                      <Trans
+                        i18nKey={`glossary_page.${item.definition}`}
+                        components={{ italic: <i /> }}
+                      />
                     </p>
                   </div>
                 ))}

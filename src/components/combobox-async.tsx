@@ -29,6 +29,7 @@ type ComboboxAsyncBaseProps = {
   popoverContainer?: HTMLElement | null;
   initialKnownOptions?: ComboboxOption[];
   renderOptionExtra?: (_option: ComboboxOption) => ReactNode;
+  renderOptionLabel?: (_option: ComboboxOption) => ReactNode;
 };
 
 type ComboboxAsyncSingleProps = ComboboxAsyncBaseProps & {
@@ -208,7 +209,11 @@ export function ComboboxAsync(props: ComboboxAsyncProps) {
                         className={cn("mr-2 h-4 w-4", isSelected ? "opacity-100" : "opacity-0")}
                       />
                       {props.renderOptionExtra?.(option)}
-                      <span className="truncate">{option.label}</span>
+                      {props.renderOptionLabel ? (
+                        props.renderOptionLabel(option)
+                      ) : (
+                        <span className="truncate">{option.label}</span>
+                      )}
                     </CommandItem>
                   );
                 })}

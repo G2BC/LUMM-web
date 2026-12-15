@@ -17,6 +17,7 @@ import {
 import { DEFAULT_LOCALE } from "@/lib/lang";
 import { BibliographyCard } from "./components/bibliographyCard";
 import { ConservationStatusIcon } from "@/components/conservation-status-icon";
+import { ScientificName } from "@/components/scientific-name";
 import { CuriositiesCard } from "./components/curiositiesCard";
 import { ExternalLinksCard } from "./components/externalLinksCard";
 const ObservationMapCard = React.lazy(() =>
@@ -94,8 +95,8 @@ export default function SpeciesPage() {
       {/* título mobile — aparece acima de tudo, escondido no desktop */}
       <header className="xl:hidden mb-6">
         <div className="flex items-center gap-5">
-          <h1 className="text-[34px] font-bold leading-[38px] italic tracking-tight">
-            {dados?.scientific_name}
+          <h1 className="text-[34px] font-bold leading-[38px] tracking-tight">
+            <ScientificName name={dados?.scientific_name} />
           </h1>
           <span className="flex items-center gap-3 shrink-0">
             <CountryTypeIcon
@@ -119,8 +120,8 @@ export default function SpeciesPage() {
           {/* título desktop — escondido no mobile */}
           <header className="xl:max-w-[95%] max-xl:hidden">
             <div className="flex items-center gap-5 xl:gap-6">
-              <h1 className="text-[34px] xl:text-[48px] font-bold leading-[38px] xl:leading-[52px] italic tracking-tight">
-                {dados?.scientific_name}
+              <h1 className="text-[34px] xl:text-[48px] font-bold leading-[38px] xl:leading-[52px] tracking-tight">
+                <ScientificName name={dados?.scientific_name} />
               </h1>
               <span className="flex items-center gap-3 shrink-0">
                 <CountryTypeIcon
