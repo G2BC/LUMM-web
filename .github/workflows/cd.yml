@@ -7,8 +7,12 @@ on:
     inputs:
       tag:
         description: "Tag da release para build/push (ex: v1.8.6)"
-        required: true
+        required: false
         type: string
+      refresh:
+        description: Recompilar a versão em produção com as variáveis do Infisical
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -16,7 +20,43 @@ permissions:
   id-token: write
 
 jobs:
+  debounce:
+    if: inputs.refresh && github.ref == 'refs/heads/main' && !inputs.tag
+    runs-on: ubuntu-latest
+    permissions: {}
+    concurrency:
+      group: infisical-web-debounce
+      cancel-in-progress: true
+    steps:
+      - run: sleep 30
+
+  deployed:
+    needs: debounce
+    runs-on: self-hosted
+    permissions: {}
+    outputs:
+      tag: ${{ steps.current.outputs.tag }}
+    steps:
+      - name: Read running release
+        id: current
+        env:
+          APP_IMAGE: ${{ vars.APP_IMAGE }}
+        run: |
+          image=$(docker inspect --format '{{.Config.Image}}' lumm-web)
+          tag=${image##*:}
+          if [[ "$image" != "${APP_IMAGE:-ghcr.io/g2bc/lumm-web}:$tag" || ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Expected a running LUMM-web release tag."
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
   build-and-push:
+    needs: deployed
+    if: >-
+      !cancelled() && (!inputs.refresh || needs.deployed.result == 'success')
+    concurrency:
+      group: web-image-publish
+      queue: max
     runs-on: ubuntu-latest
     environment: production
     steps:
@@ -33,7 +73,7 @@ jobs:
       - name: Resolve release tag
         id: meta
         env:
-          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          TAG: ${{ needs.deployed.outputs.tag || inputs.tag || github.event.release.tag_name }}
         run: |
           if [[ ! "$TAG" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$ ]] || ! git show-ref --verify --quiet "refs/tags/$TAG"; then
             echo "::error::Invalid or missing release tag."
@@ -44,13 +84,14 @@ jobs:
       - name: Save release metadata artifact
         run: |
           mkdir -p release-meta
+          echo "${{ inputs.refresh || false }}" > release-meta/refresh.txt
           echo "${{ steps.meta.outputs.tag }}" > release-meta/tag.txt
 
       - name: Upload release metadata artifact
         uses: actions/upload-artifact@v4
         with:
           name: release-meta
-          path: release-meta/tag.txt
+          path: release-meta/
           if-no-files-found: error
 
       - name: Normalize GHCR owner
@@ -99,8 +140,8 @@ jobs:
           secret-files: production_env=.env.production
           tags: |
             ghcr.io/${{ steps.image_meta.outputs.owner }}/lumm-web:${{ steps.meta.outputs.tag }}
-            ghcr.io/${{ steps.image_meta.outputs.owner }}/lumm-web:${{ github.sha }}
-            ghcr.io/${{ steps.image_meta.outputs.owner }}/lumm-web:latest
+            ${{ !inputs.refresh && format('ghcr.io/{0}/lumm-web:{1}', steps.image_meta.outputs.owner, github.sha) || '' }}
+            ${{ !inputs.refresh && format('ghcr.io/{0}/lumm-web:latest', steps.image_meta.outputs.owner) || '' }}
 
       - name: Remove temporary production file
         if: always()
