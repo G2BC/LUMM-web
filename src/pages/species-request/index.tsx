@@ -7,6 +7,7 @@ import { speciesKeys } from "@/api/query-keys";
 import type { SpeciesPhotoRequestPayload } from "@/api/species/types/IChangeRequest";
 import { Alert } from "@/components/alert";
 import { Button } from "@/components/ui/button";
+import { ScientificName } from "@/components/scientific-name";
 import { Form } from "@/components/ui/form";
 import { DEFAULT_LOCALE } from "@/lib/lang";
 import { useAuthStore } from "@/stores/useAuthStore";
@@ -387,7 +388,7 @@ export default function SpeciesRequestPage() {
               i18nKey="species_request.subtitle_with_species"
               values={{ species: speciesData.scientific_name }}
               components={{
-                italic: <em className="italic" />,
+                italic: <ScientificName name={speciesData.scientific_name} />,
               }}
             />
           ) : (

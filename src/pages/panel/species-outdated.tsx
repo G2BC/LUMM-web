@@ -3,6 +3,7 @@ import { speciesKeys } from "@/api/query-keys";
 import { confirmAction } from "@/components/confirm-action";
 import { UsersPagination } from "@/pages/panel/components/users-pagination";
 import { Button } from "@/components/ui/button";
+import { ScientificName } from "@/components/scientific-name";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -151,7 +152,9 @@ export default function PanelSpeciesOutdatedPage() {
                       key={item.id}
                       className="border-b border-slate-100 transition-colors hover:bg-slate-50"
                     >
-                      <td className="px-4 py-3 font-medium">{item.scientific_name}</td>
+                      <td className="px-4 py-3 font-medium">
+                        <ScientificName name={item.scientific_name} />
+                      </td>
                       <td className="px-4 py-3 text-slate-600">
                         {item.mycobank_index_fungorum_id ?? "-"}
                       </td>
@@ -194,7 +197,9 @@ export default function PanelSpeciesOutdatedPage() {
             <div className="space-y-3">
               {items.map((item) => (
                 <article key={item.id} className="rounded-lg border border-slate-200 p-4">
-                  <p className="font-semibold text-slate-900">{item.scientific_name}</p>
+                  <p className="font-semibold text-slate-900">
+                    <ScientificName name={item.scientific_name} />
+                  </p>
                   <p className="mt-1 text-sm text-slate-600">
                     {t("panel_page.outdated_col_mycobank_id")}:{" "}
                     {item.mycobank_index_fungorum_id ?? "-"}

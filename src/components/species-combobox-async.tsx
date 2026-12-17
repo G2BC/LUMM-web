@@ -5,6 +5,7 @@ import * as React from "react";
 import specieCardDefault from "@/assets/specie-card-default.webp";
 import { selectSpecies } from "@/api/species";
 import { ComboboxAsync, type ComboboxOption } from "@/components/combobox-async";
+import { ScientificName } from "@/components/scientific-name";
 import { useInitialComboboxOptions } from "@/components/use-initial-combobox-options";
 
 type SpeciesComboboxAsyncProps = {
@@ -55,6 +56,7 @@ export function SpeciesComboboxAsync(props: SpeciesComboboxAsyncProps) {
           className="mr-2 h-6 w-6 rounded object-cover border border-slate-300/70"
         />
       )}
+      renderOptionLabel={(option) => <ScientificName name={option.label} className="truncate" />}
     />
   );
 }
