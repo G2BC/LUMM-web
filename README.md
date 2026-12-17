@@ -5,7 +5,18 @@
 ## Requisitos
 
 - Node.js 20+
-- [CLI do Infisical](https://infisical.com/docs/cli/overview) para desenvolvimento local
+
+### Acesso ao Infisical
+
+Para usar `npm run dev:infisical`, confira os requisitos abaixo.
+
+- [CLI do Infisical](https://infisical.com/docs/cli/overview) instalada.
+- Acesso à organização **G2BC** no Infisical Cloud (US).
+- Permissão para ler os segredos da raiz (`/`) do ambiente `dev` no projeto `g2bc-lumm-web`.
+
+Se ainda não tiver acesso, peça à equipe responsável pela G2BC um convite para
+a organização e a permissão de leitura no projeto. Para trabalhar com o `.env`
+local, você pode pular essa configuração.
 
 ## Setup do Projeto
 
@@ -24,16 +35,27 @@ npm install
 
 ### 3️⃣ Rodar em desenvolvimento
 
+#### Com arquivo local
+
+Se ainda não tiver um `.env`, copie `.env.sample` para `.env` na raiz do projeto.
+Preencha as variáveis e inicie o Vite.
+
 ```bash
-infisical login
 npm run dev
 ```
 
-### Variáveis de ambiente
+#### Com Infisical
 
-No primeiro acesso, escolha Infisical Cloud (US) e a organização G2BC.
-O arquivo `.infisical.yaml` vincula a CLI ao projeto `g2bc-lumm-web`.
-`npm run dev` busca a raiz de `dev` a cada inicialização, sem precisar de `.env`.
+No primeiro acesso, execute `infisical login` e escolha Infisical Cloud (US)
+e a organização G2BC. O arquivo `.infisical.yaml` vincula a CLI ao projeto
+`g2bc-lumm-web`. O comando abaixo carrega as variáveis da raiz de `dev`
+a cada inicialização, sem exigir um arquivo `.env`.
+
+```bash
+npm run dev:infisical
+```
+
+### Variáveis de ambiente
 
 O Vite incorpora as variáveis `VITE_*` ao frontend durante o build. Esses valores são públicos.
 Use apenas uma chave pública em `VITE_API_KEY`.
