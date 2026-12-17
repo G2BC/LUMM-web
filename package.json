@@ -4,7 +4,7 @@
   "version": "1.58.1",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "infisical run --env=dev --path=/ -- vite",
     "build": "tsc -b && vite build",
     "lint:fix": "eslint . --fix",
     "lint": "eslint .",
