@@ -1,3 +1,10 @@
+# [1.60.0](https://github.com/G2BC/LUMM-web/compare/v1.59.1...v1.60.0) (2026-12-17)
+
+
+### Features
+
+* refresh production configuration from Infisical via Make ([5bbe5bb](https://github.com/G2BC/LUMM-web/commit/5bbe5bbaaaf0277fe2e85c148bd5a1991fcaafea))
+
 ## [1.59.1](https://github.com/G2BC/LUMM-web/compare/v1.59.0...v1.59.1) (2026-12-17)
 
 
