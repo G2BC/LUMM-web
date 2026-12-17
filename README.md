@@ -84,7 +84,17 @@ e use `import.meta.env.VITE_NOME` no frontend. O CD e o Dockerfile recebem o arq
 inteiro. Se a variável for obrigatória, inclua-a na validação de `vite.config.ts`,
 que já exige `VITE_SITE_URL`, `VITE_API_URL`, `VITE_API_KEY` e `VITE_ROBOTS`.
 
-Após alterações no Infisical, execute o CD com uma tag que contenha esta integração.
+Para recompilar a versão em produção, execute o CD na `main` com `refresh` marcado
+e a tag em branco. Para publicar uma tag específica, informe a tag e deixe
+`refresh` desmarcado.
+
+Para automatizar, configure o Make para validar a assinatura do webhook do
+Infisical e filtrar `secrets.modified` na raiz de `prod` do projeto `g2bc-lumm-web`.
+Envie `{"ref":"main","inputs":{"refresh":true}}` por POST para
+`/repos/G2BC/LUMM-web/actions/workflows/cd.yml/dispatches` na API do GitHub.
+Após 30 segundos sem novos eventos, o CD recompila a tag em uso sem atualizar
+`latest`. O deploy é interrompido se a versão em produção mudar durante o build.
+
 Reiniciar o Nginx reaproveita os arquivos já compilados.
 
 ### ⚠️ Mantenha as regras de Lint e Formatação
