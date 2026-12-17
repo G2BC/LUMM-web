@@ -1,3 +1,10 @@
+## [1.60.1](https://github.com/G2BC/LUMM-web/compare/v1.60.0...v1.60.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* configura chave da CARTO no mapa de observações ([553f4f2](https://github.com/G2BC/LUMM-web/commit/553f4f2aece8401cc00b70e0b5a5975ed2405387))
+
 # [1.60.0](https://github.com/G2BC/LUMM-web/compare/v1.59.1...v1.60.0) (2026-12-17)
 
 
