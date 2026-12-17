@@ -44,6 +44,9 @@ export default defineConfig(({ mode }) => {
   ).replace(/\/+$/, "");
 
   return {
+    define: {
+      "import.meta.env.VITE_ROBOTS": JSON.stringify(env.VITE_ROBOTS?.trim() || "noindex,nofollow"),
+    },
     plugins: [
       react(),
       tailwindcss(),
