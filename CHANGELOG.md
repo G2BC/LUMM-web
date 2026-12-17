@@ -1,3 +1,10 @@
+## [1.59.1](https://github.com/G2BC/LUMM-web/compare/v1.59.0...v1.59.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* update dev script to use vite directly and add infisical as a separate command ([2c01d2b](https://github.com/G2BC/LUMM-web/commit/2c01d2b47910d3a16f4c3964c375ea150f4ee264))
+
 # [1.59.0](https://github.com/G2BC/LUMM-web/compare/v1.58.1...v1.59.0) (2026-12-17)
 
 
