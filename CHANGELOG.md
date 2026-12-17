@@ -1,3 +1,15 @@
+# [1.59.0](https://github.com/G2BC/LUMM-web/compare/v1.58.1...v1.59.0) (2026-12-17)
+
+
+### Bug Fixes
+
+* default VITE_ROBOTS to noindex,nofollow when unset ([e0a8890](https://github.com/G2BC/LUMM-web/commit/e0a8890f20302098d26e88cf2943de0dbad96f9c))
+
+
+### Features
+
+* integrate Infisical for local development and production builds ([be9c717](https://github.com/G2BC/LUMM-web/commit/be9c717c45a32d56a1f14d2079b3d4517a71d39a))
+
 ## [1.58.1](https://github.com/G2BC/LUMM-web/compare/v1.58.0...v1.58.1) (2026-11-10)
 
 
