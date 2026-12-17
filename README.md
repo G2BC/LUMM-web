@@ -31,10 +31,7 @@ npm run dev
 
 Localmente, copie `.env.sample` para `.env` e preencha os valores.
 
-Em produção, as variáveis `VITE_*` são injetadas no bundle durante o build. O deploy usa
-o `.env.vault` versionado no repositório e a secret `DOTENV_KEY` cadastrada em
-`Settings > Secrets and variables > Actions`; não é necessário cadastrar cada `VITE_*`
-como secret separada no GitHub Actions.
+O Vite incorpora as variáveis `VITE_*` ao frontend durante o build. Esses valores são públicos.
 
 ### ⚠️ Mantenha as regras de Lint e Formatação
 

@@ -22,9 +22,7 @@ CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
 FROM base AS build
 ENV NODE_ENV=production
 
-ARG DOTENV_KEY
-
-RUN DOTENV_KEY=${DOTENV_KEY} npm run build
+RUN npm run build
 
 # PROD
 FROM nginx:1.29.3-alpine-slim AS prod

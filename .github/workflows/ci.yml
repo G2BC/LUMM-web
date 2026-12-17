@@ -34,8 +34,6 @@ jobs:
         run: npm run validate:locales
 
       - name: Build app
-        env:
-          DOTENV_KEY: ${{ secrets.DOTENV_KEY }}
         run: npm run build
 
   scan:
@@ -59,8 +57,6 @@ jobs:
           push: false
           load: true
           tags: lumm-web:${{ github.sha }}
-          build-args: |
-            DOTENV_KEY=${{ secrets.DOTENV_KEY }}
 
       - name: Install Trivy CLI
         run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
