@@ -73,5 +73,3 @@ jobs:
             ghcr.io/${{ steps.image_meta.outputs.owner }}/lumm-web:${{ steps.meta.outputs.tag }}
             ghcr.io/${{ steps.image_meta.outputs.owner }}/lumm-web:${{ github.sha }}
             ghcr.io/${{ steps.image_meta.outputs.owner }}/lumm-web:latest
-          build-args: |
-            DOTENV_KEY=${{ secrets.DOTENV_KEY }}
