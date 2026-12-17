@@ -12,4 +12,5 @@ dist
 *.crt
 
 .env*
+.infisical.yaml
 .flaskenv*
