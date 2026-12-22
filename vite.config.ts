@@ -19,6 +19,7 @@ export default defineConfig(({ mode }) => {
   const clarityId = env.VITE_CLARITY_ID?.trim();
   const localizedPublicSlugs = [
     "",
+    "especies",
     "explorar",
     "sobre",
     "publicacoes",

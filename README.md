@@ -105,6 +105,38 @@ Para garantir a consistência e a qualidade do código neste projeto, **antes de
 
 Rode `npm run lint:fix` e `npm run prettier:format` antes de commitar.
 
+## 📊 Dashboards de pesquisa
+
+Painéis interativos para explorar a coleção (LUMM-61), abertos ao público.
+
+- **Onde:** página pública Explorar (`/:lang/explorar`), no menu superior. Não exige login. O
+  catálogo de espécies, que ficava em `/explorar`, agora está em `/:lang/especies`; links antigos
+  com filtros do catálogo (`/explorar?search=…`) são redirecionados para lá.
+- **Menu superior:** Início · Espécies · Mapa de distribuição · Explorar · Sobre.
+- **Visões** (parâmetro `?visao=`): `filtros-cruzados` (linhagem, estruturas luminescentes,
+  década, região, seção e país do tipo), `taxonomia` (árvore de classificação, mapa de calor por
+  gênero e linha do tempo) e `biogeografia` (matriz regiões × linhagens, localidades-tipo, habitat e
+  completude dos dados).
+- **Filtros cruzados:** valores do mesmo gráfico combinam com OU; gráficos diferentes com E;
+  estruturas luminescentes sempre com E. Cada gráfico ignora o próprio filtro e mostra a
+  coleção inteira em cinza. "Sem registro" é tratado como lacuna, nunca como "não luminescente".
+- **Exportação:** CSV/JSON das espécies filtradas (o JSON inclui filtros e versão dos dados) e
+  SVG/PNG de cada gráfico, com título, filtros e fonte escritos na figura.
+- **Fonte dos dados (provisória):** o snapshot público JSON
+  (`GET /snapshots/latest/download?format=json`), carregado e filtrado no navegador. As chaves
+  do snapshot são localizadas; o adaptador fica em `normalizeSnapshot`
+  (`src/pages/dashboards/utils.ts`). Os dados só mudam quando o LUMM-server gera um novo
+  snapshot. A troca por um endpoint dedicado do LUMM-server está planejada; quando ele for
+  publicado, basta trocar a busca em `useDashboardsPage` e o adaptador.
+- **Código:** `src/pages/dashboards/` (gráficos em SVG com React, sem biblioteca de
+  gráficos).
+- **Tema:** textos, eixos e superfícies usam os tokens do tema (`text-foreground`,
+  `border-border`, `bg-card`…). As cores dos dados vêm de `theme.ts`, com uma paleta clara e uma
+  escura validadas para daltonismo; a página pública usa a escura. Figuras exportadas são sempre
+  claras (para artigos e slides). A personalização de gráficos vale só durante a visita; persistir layout por
+  usuário é outra história (US-006).
+- **Guia para usuários:** seção "Dashboards de pesquisa" em `/:lang/guia`.
+
 ## 📄 Licença
 
 Distribuído sob a Licença MIT. Veja `LICENSE` para mais informações.

@@ -17,6 +17,11 @@ export const changeRequestKeys = {
   pendingCount: () => [...changeRequestKeys.all, "pendingCount"] as const,
 };
 
+export const snapshotKeys = {
+  all: ["snapshot"] as const,
+  data: (lang: string) => [...snapshotKeys.all, "data", lang] as const,
+};
+
 export const userKeys = {
   all: ["users"] as const,
   lists: () => [...userKeys.all, "list"] as const,

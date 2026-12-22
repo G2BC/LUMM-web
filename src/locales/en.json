@@ -26,7 +26,8 @@
     "header": {
       "menu_open": "Open menu",
       "home": "Home",
-      "distribution": "Distribution",
+      "species": "Species",
+      "distribution": "Distribution map",
       "explore": "Explore",
       "about": "About",
       "glossary": "Glossary",
@@ -924,6 +925,292 @@
       "photo_source": "Source",
       "pagination_summary": "Showing {{start}}-{{end}} of {{total}} requests"
     },
+    "dashboards_page": {
+      "title": "Research dashboards",
+      "description": "Explore the LUMM species collection with linked charts: every click filters all the other charts. Export the filtered species (CSV/JSON) or any figure (SVG/PNG) together with the filters and data version needed to cite it.",
+      "data_source": "Data: LUMM public snapshot v{{version}}, generated on {{date}} ({{total}} species). Changes made after this date appear only when a new snapshot is published.",
+      "loading": "Loading dashboards…",
+      "error_title": "Could not load the data",
+      "error_text": "The species snapshot could not be downloaded. Check your connection and try again.",
+      "retry": "Try again",
+      "views": {
+        "crossfilter": {
+          "label": "Crossfilter",
+          "lede": "Six linked charts. Click bars or segments to filter; grey bars show the whole collection, so you can see what each filter leaves out."
+        },
+        "taxonomy": {
+          "label": "Taxonomy",
+          "lede": "Click a group in the tree to filter every chart (click again to go up one level) and a species to open its record. With the keyboard: arrows to move, right arrow to open a subgroup, Enter to filter. The heatmap shows in which structures each genus emits light."
+        },
+        "biogeography": {
+          "label": "Biogeography & data quality",
+          "lede": "Where the species occur, where their type specimens come from, their habitat, and how complete each field is for the current selection."
+        }
+      },
+      "charts": {
+        "lineage": {
+          "title": "Lineage",
+          "subtitle": "Species per bioluminescent lineage"
+        },
+        "luminescence": {
+          "title": "Luminescent structures",
+          "subtitle": "Species by record in each structure: luminescent, not luminescent or no record. Selecting several conditions requires all of them."
+        },
+        "decade": {
+          "title": "Descriptions per decade",
+          "subtitle": "Species by decade in which the name was published"
+        },
+        "region": {
+          "title": "Biogeographic regions",
+          "subtitle": "Species recorded in each region (a species can occur in several)"
+        },
+        "section": {
+          "title": "Sections",
+          "subtitle": "Infrageneric section, when assigned"
+        },
+        "country": {
+          "title": "Type specimen country",
+          "subtitle": "Where the type specimen was collected"
+        },
+        "tree": {
+          "title": "Taxonomic classification",
+          "subtitle": "Lineage → genus → section → species. Each dot is a group, sized by its number of species; species take their lineage color. The classification organizes names and does not represent evolutionary relationships."
+        },
+        "genusHeatmap": {
+          "title": "Luminescence by genus",
+          "subtitle": "Species with light recorded in each structure, for the largest genera"
+        },
+        "timeline": {
+          "title": "Description timeline",
+          "subtitle": "Each dot is a species at its year of publication; grey dots are outside the filters"
+        },
+        "regionMatrix": {
+          "title": "Regions × lineages",
+          "subtitle": "Species per region and lineage; click a cell to filter by both"
+        },
+        "countryTop": {
+          "title": "Type localities",
+          "subtitle": "Countries where type specimens were collected"
+        },
+        "habitat": {
+          "title": "Habitat",
+          "subtitle": "Biome, substrate and lifestyle"
+        },
+        "completeness": {
+          "title": "Data completeness",
+          "subtitle": "Share of the selected species with each field filled"
+        }
+      },
+      "dims": {
+        "lineage": "Lineage",
+        "lum": "Structure",
+        "region": "Region",
+        "section": "Section",
+        "decade": "Decade",
+        "country": "Type country",
+        "genus": "Genus",
+        "biome": "Biome",
+        "substrate": "Substrate",
+        "lifestyle": "Lifestyle"
+      },
+      "parts": {
+        "mycelium": "Mycelium",
+        "basidiome": "Basidiome",
+        "pileus": "Pileus (cap)",
+        "lamellae": "Lamellae",
+        "stipe": "Stipe (stem)",
+        "spores": "Spores"
+      },
+      "parts_short": {
+        "mycelium": "Mycel.",
+        "basidiome": "Basid.",
+        "pileus": "Pileus",
+        "lamellae": "Lamel.",
+        "stipe": "Stipe",
+        "spores": "Spores"
+      },
+      "lum_states": {
+        "yes": "Luminescent",
+        "no": "Not luminescent",
+        "unknown": "No record"
+      },
+      "regions_short": {
+        "AF": "Africa",
+        "AU": "Australasia",
+        "CA": "Central America & Caribbean",
+        "CH": "China",
+        "EU": "Europe",
+        "JP": "Japan",
+        "MS": "Malesia, S & SE Asia",
+        "NA": "North America",
+        "PA": "Pacific Islands",
+        "SA": "South America"
+      },
+      "decade_value": "{{decade}}s",
+      "no_record": "No record",
+      "no_section": "No section",
+      "no_date": "No year",
+      "no_date_short": "n.d.",
+      "stats": {
+        "species_of": "of {{total}} species",
+        "genera": "genera",
+        "type_countries": "type countries",
+        "regions": "regions"
+      },
+      "active_filters": "Filters:",
+      "remove_filter": "Remove filter {{value}}",
+      "clear_filters": "Clear filters",
+      "no_filters_hint": "No filters. Click any bar, segment or cell to filter.",
+      "filter_logic": "How filters combine: values in the same chart with OR; different charts with AND; luminescent structures always with AND.",
+      "filters_caption": "Filters — {{filters}}",
+      "no_filters_caption": "No filters (whole collection)",
+      "export_csv": "Export CSV",
+      "export_json": "Export JSON",
+      "export_figure": "Export {{title}} as {{format}}",
+      "export_error": "The image could not be generated in this browser. Try SVG.",
+      "figure_source": "Source: LUMM (lumm.uneb.br), snapshot v{{version}} of {{date}}",
+      "exported_on": "exported on {{date}}",
+      "show_all": "Show all ({{count}})",
+      "show_less": "Show less",
+      "empty": "No species match the current filters.",
+      "tooltip": {
+        "with_other_filters": "with the other filters",
+        "in_collection": "in the whole collection",
+        "of_species": "of {{total}} species ({{percent}}%)",
+        "luminescent_of": "luminescent, of {{total}} ({{percent}}%)",
+        "species": "species",
+        "click_to_filter": "Click to filter",
+        "click_to_remove": "Click to remove the filter",
+        "click_to_require": "Click to require this condition",
+        "click_to_filter_cell": "Click to filter by both",
+        "click_to_focus": "Click to focus; click again to go back",
+        "click_to_open": "Click to open the record"
+      },
+      "a11y": {
+        "toggle_value": "{{dimension}}: {{value}}, {{count}} species. Toggle filter.",
+        "focus_node": "{{level}} {{value}}, {{count}} species. Focus.",
+        "open_species": "Open record of {{name}}",
+        "heatmap_cell": "{{genus}}, {{part}}: {{count}} of {{total}} species luminescent. Filter.",
+        "matrix_cell": "{{region}}, {{lineage}}: {{count}} species. Filter."
+      },
+      "tree": {
+        "breadcrumb": "Classification level",
+        "label": "Taxonomic classification tree",
+        "root": "All lineages",
+        "empty": "No species match the other active filters.",
+        "of_group": "of {{group}}",
+        "click_root": "Click to see all lineages",
+        "levels": {
+          "root": "Collection",
+          "lineage": "Lineage",
+          "genus": "Genus",
+          "section": "Section",
+          "species": "Species"
+        },
+        "rank_count": {
+          "lineage_one": "{{count}} lineage",
+          "lineage_other": "{{count}} lineages",
+          "genus_one": "{{count}} genus",
+          "genus_other": "{{count}} genera",
+          "section_one": "{{count}} section",
+          "section_other": "{{count}} sections",
+          "species_one": "{{count}} species",
+          "species_other": "{{count}} species"
+        }
+      },
+      "heatmap": {
+        "legend": "share of the genus with light recorded in the structure",
+        "top_note": "Showing the {{shown}} largest of {{total}} genera under the current filters."
+      },
+      "timeline": {
+        "undated_note": "Species without year of publication (not shown): {{count}}."
+      },
+      "region_matrix": {
+        "total": "Total",
+        "note": "Rows are the LUMM biogeographic regions. Empty cells (·) mean no species recorded for that combination."
+      },
+      "habitat": {
+        "coverage": "Habitat data is still sparse: biome recorded for {{biome}}, substrate for {{substrate}} and lifestyle for {{lifestyle}} of {{total}} species. “No record” is a data gap, not a category."
+      },
+      "completeness": {
+        "groups": {
+          "taxonomy": "Taxonomy",
+          "bioluminescence": "Bioluminescence",
+          "distribution": "Distribution",
+          "habitat": "Habitat",
+          "conservation": "Conservation & use",
+          "external_ids": "External identifiers"
+        },
+        "fields": {
+          "lineage": "Lineage",
+          "family": "Family",
+          "section": "Section",
+          "year": "Year of publication",
+          "authors": "Authors",
+          "lum_mycelium": "Mycelium",
+          "lum_basidiome": "Basidiome",
+          "lum_pileus": "Pileus (cap)",
+          "lum_lamellae": "Lamellae",
+          "lum_stipe": "Stipe (stem)",
+          "lum_spores": "Spores",
+          "regions": "Biogeographic regions",
+          "type_country": "Type specimen country",
+          "biomes": "Biomes",
+          "substrates": "Substrates",
+          "lifestyles": "Lifestyles",
+          "growth_forms": "Growth forms",
+          "conservation_status": "Conservation status",
+          "edible": "Edibility",
+          "mycobank": "MycoBank",
+          "ncbi": "NCBI Taxonomy",
+          "inaturalist": "iNaturalist",
+          "unite": "UNITE"
+        },
+        "status": {
+          "good": "Good",
+          "partial": "Partial",
+          "gap": "Gap"
+        },
+        "threshold": {
+          "good": "≥ 75%",
+          "partial": "25–74%",
+          "gap": "< 25%"
+        },
+        "row_title": "{{field}}: {{count}} of {{total}} species ({{percent}}%)"
+      },
+      "customize": {
+        "button": "Customize",
+        "title": "Charts in this view",
+        "hint": "Show, hide and reorder charts. Settings last until you leave the page.",
+        "move_up": "Move {{title}} up",
+        "move_down": "Move {{title}} down",
+        "reset": "Restore default",
+        "all_hidden": "All charts in this view are hidden. Use Customize to show them again."
+      },
+      "table": {
+        "title": "Species in the selection ({{count}})",
+        "subtitle": "Click a name to open the species record.",
+        "name": "Scientific name",
+        "lineage": "Lineage",
+        "family": "Family",
+        "section": "Section",
+        "year": "Year",
+        "country": "Type country",
+        "luminescent": "Luminescent structures",
+        "authors": "Authors",
+        "order": "Order",
+        "show_more": "Show more ({{shown}} of {{total}})"
+      },
+      "sheet": {
+        "anatomy": "Bioluminescent anatomy",
+        "unknown_note": "“No record” means the structure has not been assessed — it does not mean the structure does not glow.",
+        "habitat": "Habitat",
+        "external_ids": "External identifiers",
+        "new_tab": "(opens in a new tab)",
+        "open_page": "Open species page",
+        "filter_genus": "Filter by genus"
+      }
+    },
     "errors": {
       "occurred": "An error occurred",
       "timeout": "Request timed out",
@@ -1487,6 +1774,27 @@
         "ethics1": "Collect only the minimum number of specimens needed. Prioritise photography in situ without collecting when possible.",
         "ethics2": "Follow all applicable national and regional collection regulations.",
         "ethics3": "Do not use flash or any light source on adjacent specimens during long-exposure photography — this can disturb the documentation of other luminescent structures."
+      },
+      "dashboards": {
+        "title": "Research dashboards",
+        "intro": "The dashboards are on the Explore page, in the top menu, and are open to everyone, no login required. They are meant for analysis and figures; the species page remains the reference for each record.",
+        "views_title": "Three views",
+        "view1": "Crossfilter: lineage, luminescent structures, decade of description, biogeographic region, section and type specimen country, all linked.",
+        "view2": "Taxonomy: the lineage → genus → section → species hierarchy, the luminescence-by-genus heatmap and the timeline of descriptions.",
+        "view3": "Biogeography & data quality: regions × lineages matrix, type localities, habitat and the completeness of each field.",
+        "filters_title": "How filters work",
+        "filters1": "Click a bar, segment or cell to filter; click it again to remove the filter. Active filters appear as chips above the charts and can be removed one by one.",
+        "filters2": "Values in the same chart combine with OR (Mycenoid or Omphalotus); different charts combine with AND. Luminescent structures are the exception: selecting “mycelium: luminescent” and “basidiome: luminescent” requires both.",
+        "filters3": "Each chart ignores its own filter, so the alternatives stay visible. Grey bars show the whole collection; the colored part is what remains with the other filters.",
+        "reading_title": "Reading the data correctly",
+        "reading1": "“No record” is not “not luminescent”. A structure without a record has not been assessed; only “not luminescent” is a negative observation.",
+        "reading2": "All bioluminescent fungi share the same luciferin (3-hydroxyhispidin), so the dashboards compare lineages and the structures where light is emitted, not types of luciferin.",
+        "reading3": "The completeness chart rates each field as Good (≥ 75% filled), Partial (25–74%) or Gap (< 25%). Habitat fields are still sparse, so treat the habitat charts as preliminary.",
+        "export_title": "Exporting and citing",
+        "export1": "Export CSV or JSON downloads the species in the current selection with taxonomy, the six structures (yes / no / empty = no record), regions, habitat and external identifiers. The JSON file also records the filters and the data version.",
+        "export2": "The SVG and PNG buttons on each chart export the figure with its title, the active filters and the data source written in the image.",
+        "export3": "When citing, include the snapshot version and date shown at the top of the page, and the filters you used.",
+        "freshness": "The dashboards read the latest public snapshot of the database. Changes approved after the snapshot date appear only when a new snapshot is published."
       }
     }
   }

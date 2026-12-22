@@ -26,7 +26,8 @@
     "header": {
       "menu_open": "Abrir menu",
       "home": "Início",
-      "distribution": "Distribuição",
+      "species": "Espécies",
+      "distribution": "Mapa de distribuição",
       "explore": "Explorar",
       "about": "Sobre",
       "glossary": "Glossário",
@@ -924,6 +925,292 @@
       "photo_source": "Fonte",
       "pagination_summary": "Mostrando {{start}}-{{end}} de {{total}} solicitações"
     },
+    "dashboards_page": {
+      "title": "Dashboards de pesquisa",
+      "description": "Explore a coleção de espécies do LUMM com gráficos conectados: cada clique filtra todos os outros gráficos. Exporte as espécies filtradas (CSV/JSON) ou qualquer figura (SVG/PNG) junto com os filtros e a versão dos dados necessários para citá-la.",
+      "data_source": "Dados: snapshot público do LUMM v{{version}}, gerado em {{date}} ({{total}} espécies). Alterações feitas depois dessa data só aparecem quando um novo snapshot é publicado.",
+      "loading": "Carregando dashboards…",
+      "error_title": "Não foi possível carregar os dados",
+      "error_text": "Não foi possível baixar o snapshot das espécies. Verifique sua conexão e tente novamente.",
+      "retry": "Tentar novamente",
+      "views": {
+        "crossfilter": {
+          "label": "Filtros cruzados",
+          "lede": "Seis gráficos conectados. Clique em barras ou segmentos para filtrar; as barras cinza mostram a coleção inteira, para você ver o que cada filtro deixa de fora."
+        },
+        "taxonomy": {
+          "label": "Taxonomia",
+          "lede": "Clique em um grupo da árvore para filtrar todos os gráficos (clique de novo para voltar um nível) e em uma espécie para abrir sua ficha. Pelo teclado: setas para navegar, seta à direita para abrir um subgrupo, Enter para filtrar. O mapa de calor mostra em quais estruturas cada gênero emite luz."
+        },
+        "biogeography": {
+          "label": "Biogeografia e qualidade dos dados",
+          "lede": "Onde as espécies ocorrem, de onde vêm os espécimes-tipo, seu habitat e quão completo está cada campo na seleção atual."
+        }
+      },
+      "charts": {
+        "lineage": {
+          "title": "Linhagem",
+          "subtitle": "Espécies por linhagem bioluminescente"
+        },
+        "luminescence": {
+          "title": "Estruturas luminescentes",
+          "subtitle": "Espécies por registro em cada estrutura: luminescente, não luminescente ou sem registro. Ao selecionar várias condições, todas são exigidas."
+        },
+        "decade": {
+          "title": "Descrições por década",
+          "subtitle": "Espécies pela década em que o nome foi publicado"
+        },
+        "region": {
+          "title": "Regiões biogeográficas",
+          "subtitle": "Espécies registradas em cada região (uma espécie pode ocorrer em várias)"
+        },
+        "section": {
+          "title": "Seções",
+          "subtitle": "Seção infragenérica, quando atribuída"
+        },
+        "country": {
+          "title": "País do espécime-tipo",
+          "subtitle": "Onde o espécime-tipo foi coletado"
+        },
+        "tree": {
+          "title": "Classificação taxonômica",
+          "subtitle": "Linhagem → gênero → seção → espécie. Cada ponto é um grupo, com tamanho proporcional ao número de espécies; as espécies aparecem na cor da linhagem. A classificação organiza nomes e não representa parentesco evolutivo."
+        },
+        "genusHeatmap": {
+          "title": "Luminescência por gênero",
+          "subtitle": "Espécies com luz registrada em cada estrutura, nos maiores gêneros"
+        },
+        "timeline": {
+          "title": "Linha do tempo das descrições",
+          "subtitle": "Cada ponto é uma espécie no ano de publicação; pontos cinza estão fora dos filtros"
+        },
+        "regionMatrix": {
+          "title": "Regiões × linhagens",
+          "subtitle": "Espécies por região e linhagem; clique em uma célula para filtrar pelas duas"
+        },
+        "countryTop": {
+          "title": "Localidades-tipo",
+          "subtitle": "Países onde os espécimes-tipo foram coletados"
+        },
+        "habitat": {
+          "title": "Habitat",
+          "subtitle": "Bioma, substrato e estilo de vida"
+        },
+        "completeness": {
+          "title": "Completude dos dados",
+          "subtitle": "Proporção das espécies selecionadas com cada campo preenchido"
+        }
+      },
+      "dims": {
+        "lineage": "Linhagem",
+        "lum": "Estrutura",
+        "region": "Região",
+        "section": "Seção",
+        "decade": "Década",
+        "country": "País do tipo",
+        "genus": "Gênero",
+        "biome": "Bioma",
+        "substrate": "Substrato",
+        "lifestyle": "Estilo de vida"
+      },
+      "parts": {
+        "mycelium": "Micélio",
+        "basidiome": "Basidioma",
+        "pileus": "Píleo (chapéu)",
+        "lamellae": "Lamelas",
+        "stipe": "Estipe (caule)",
+        "spores": "Esporos"
+      },
+      "parts_short": {
+        "mycelium": "Micél.",
+        "basidiome": "Basid.",
+        "pileus": "Píleo",
+        "lamellae": "Lamel.",
+        "stipe": "Estipe",
+        "spores": "Esporos"
+      },
+      "lum_states": {
+        "yes": "Luminescente",
+        "no": "Não luminescente",
+        "unknown": "Sem registro"
+      },
+      "regions_short": {
+        "AF": "África",
+        "AU": "Australásia",
+        "CA": "América Central e Caribe",
+        "CH": "China",
+        "EU": "Europa",
+        "JP": "Japão",
+        "MS": "Malésia, Sul e Sudeste Asiático",
+        "NA": "América do Norte",
+        "PA": "Ilhas do Pacífico",
+        "SA": "América do Sul"
+      },
+      "decade_value": "Década de {{decade}}",
+      "no_record": "Sem registro",
+      "no_section": "Sem seção",
+      "no_date": "Sem ano",
+      "no_date_short": "s.d.",
+      "stats": {
+        "species_of": "de {{total}} espécies",
+        "genera": "gêneros",
+        "type_countries": "países-tipo",
+        "regions": "regiões"
+      },
+      "active_filters": "Filtros:",
+      "remove_filter": "Remover filtro {{value}}",
+      "clear_filters": "Limpar filtros",
+      "no_filters_hint": "Nenhum filtro. Clique em qualquer barra, segmento ou célula para filtrar.",
+      "filter_logic": "Como os filtros se combinam: valores do mesmo gráfico com OU; gráficos diferentes com E; estruturas luminescentes sempre com E.",
+      "filters_caption": "Filtros — {{filters}}",
+      "no_filters_caption": "Sem filtros (coleção completa)",
+      "export_csv": "Exportar CSV",
+      "export_json": "Exportar JSON",
+      "export_figure": "Exportar {{title}} em {{format}}",
+      "export_error": "Não foi possível gerar a imagem neste navegador. Tente SVG.",
+      "figure_source": "Fonte: LUMM (lumm.uneb.br), snapshot v{{version}} de {{date}}",
+      "exported_on": "exportado em {{date}}",
+      "show_all": "Mostrar todos ({{count}})",
+      "show_less": "Mostrar menos",
+      "empty": "Nenhuma espécie corresponde aos filtros atuais.",
+      "tooltip": {
+        "with_other_filters": "com os demais filtros",
+        "in_collection": "na coleção inteira",
+        "of_species": "de {{total}} espécies ({{percent}}%)",
+        "luminescent_of": "luminescentes, de {{total}} ({{percent}}%)",
+        "species": "espécies",
+        "click_to_filter": "Clique para filtrar",
+        "click_to_remove": "Clique para remover o filtro",
+        "click_to_require": "Clique para exigir esta condição",
+        "click_to_filter_cell": "Clique para filtrar pelos dois",
+        "click_to_focus": "Clique para focar; clique de novo para voltar",
+        "click_to_open": "Clique para abrir a ficha"
+      },
+      "a11y": {
+        "toggle_value": "{{dimension}}: {{value}}, {{count}} espécies. Alternar filtro.",
+        "focus_node": "{{level}} {{value}}, {{count}} espécies. Focar.",
+        "open_species": "Abrir ficha de {{name}}",
+        "heatmap_cell": "{{genus}}, {{part}}: {{count}} de {{total}} espécies luminescentes. Filtrar.",
+        "matrix_cell": "{{region}}, {{lineage}}: {{count}} espécies. Filtrar."
+      },
+      "tree": {
+        "breadcrumb": "Nível da classificação",
+        "label": "Classificação taxonômica em árvore",
+        "root": "Todas as linhagens",
+        "empty": "Nenhuma espécie com os outros filtros ativos.",
+        "of_group": "de {{group}}",
+        "click_root": "Clique para ver todas as linhagens",
+        "levels": {
+          "root": "Coleção",
+          "lineage": "Linhagem",
+          "genus": "Gênero",
+          "section": "Seção",
+          "species": "Espécie"
+        },
+        "rank_count": {
+          "lineage_one": "{{count}} linhagem",
+          "lineage_other": "{{count}} linhagens",
+          "genus_one": "{{count}} gênero",
+          "genus_other": "{{count}} gêneros",
+          "section_one": "{{count}} seção",
+          "section_other": "{{count}} seções",
+          "species_one": "{{count}} espécie",
+          "species_other": "{{count}} espécies"
+        }
+      },
+      "heatmap": {
+        "legend": "proporção do gênero com luz registrada na estrutura",
+        "top_note": "Mostrando os {{shown}} maiores de {{total}} gêneros com os filtros atuais."
+      },
+      "timeline": {
+        "undated_note": "Espécies sem ano de publicação (não exibidas): {{count}}."
+      },
+      "region_matrix": {
+        "total": "Total",
+        "note": "As linhas são as regiões biogeográficas do LUMM. Células vazias (·) indicam nenhuma espécie registrada para a combinação."
+      },
+      "habitat": {
+        "coverage": "Os dados de habitat ainda são escassos: bioma registrado em {{biome}}, substrato em {{substrate}} e estilo de vida em {{lifestyle}} de {{total}} espécies. “Sem registro” é uma lacuna de dados, não uma categoria."
+      },
+      "completeness": {
+        "groups": {
+          "taxonomy": "Taxonomia",
+          "bioluminescence": "Bioluminescência",
+          "distribution": "Distribuição",
+          "habitat": "Habitat",
+          "conservation": "Conservação e uso",
+          "external_ids": "Identificadores externos"
+        },
+        "fields": {
+          "lineage": "Linhagem",
+          "family": "Família",
+          "section": "Seção",
+          "year": "Ano de publicação",
+          "authors": "Autores",
+          "lum_mycelium": "Micélio",
+          "lum_basidiome": "Basidioma",
+          "lum_pileus": "Píleo (chapéu)",
+          "lum_lamellae": "Lamelas",
+          "lum_stipe": "Estipe (caule)",
+          "lum_spores": "Esporos",
+          "regions": "Regiões biogeográficas",
+          "type_country": "País do espécime-tipo",
+          "biomes": "Biomas",
+          "substrates": "Substratos",
+          "lifestyles": "Estilos de vida",
+          "growth_forms": "Formas de crescimento",
+          "conservation_status": "Status de conservação",
+          "edible": "Comestibilidade",
+          "mycobank": "MycoBank",
+          "ncbi": "NCBI Taxonomy",
+          "inaturalist": "iNaturalist",
+          "unite": "UNITE"
+        },
+        "status": {
+          "good": "Bom",
+          "partial": "Parcial",
+          "gap": "Lacuna"
+        },
+        "threshold": {
+          "good": "≥ 75%",
+          "partial": "25–74%",
+          "gap": "< 25%"
+        },
+        "row_title": "{{field}}: {{count}} de {{total}} espécies ({{percent}}%)"
+      },
+      "customize": {
+        "button": "Personalizar",
+        "title": "Gráficos desta visão",
+        "hint": "Mostre, oculte e reordene os gráficos. As configurações valem até você sair da página.",
+        "move_up": "Mover {{title}} para cima",
+        "move_down": "Mover {{title}} para baixo",
+        "reset": "Restaurar padrão",
+        "all_hidden": "Todos os gráficos desta visão estão ocultos. Use Personalizar para exibi-los novamente."
+      },
+      "table": {
+        "title": "Espécies na seleção ({{count}})",
+        "subtitle": "Clique em um nome para abrir a ficha da espécie.",
+        "name": "Nome científico",
+        "lineage": "Linhagem",
+        "family": "Família",
+        "section": "Seção",
+        "year": "Ano",
+        "country": "País do tipo",
+        "luminescent": "Estruturas luminescentes",
+        "authors": "Autores",
+        "order": "Ordem",
+        "show_more": "Mostrar mais ({{shown}} de {{total}})"
+      },
+      "sheet": {
+        "anatomy": "Anatomia bioluminescente",
+        "unknown_note": "“Sem registro” significa que a estrutura não foi avaliada — não quer dizer que ela não emite luz.",
+        "habitat": "Habitat",
+        "external_ids": "Identificadores externos",
+        "new_tab": "(abre em nova aba)",
+        "open_page": "Abrir página da espécie",
+        "filter_genus": "Filtrar pelo gênero"
+      }
+    },
     "errors": {
       "occurred": "Ocorreu um erro",
       "timeout": "Tempo de resposta excedido",
@@ -1487,6 +1774,27 @@
         "ethics1": "Colete apenas o número mínimo necessário de espécimes. Priorize a fotografia in situ sem coletar, quando possível.",
         "ethics2": "Siga todas as regulamentações nacionais e regionais de coleta aplicáveis.",
         "ethics3": "Não use flash ou qualquer fonte de luz em espécimes adjacentes durante a fotografia de longa exposição — isso pode prejudicar a documentação de outras estruturas luminescentes."
+      },
+      "dashboards": {
+        "title": "Dashboards de pesquisa",
+        "intro": "Os dashboards ficam na página Explorar, no menu superior, e estão abertos a todos, sem login. Eles servem para análise e figuras; a página da espécie continua sendo a referência de cada registro.",
+        "views_title": "Três visões",
+        "view1": "Filtros cruzados: linhagem, estruturas luminescentes, década de descrição, região biogeográfica, seção e país do espécime-tipo, todos conectados.",
+        "view2": "Taxonomia: a hierarquia linhagem → gênero → seção → espécie, o mapa de calor de luminescência por gênero e a linha do tempo das descrições.",
+        "view3": "Biogeografia e qualidade dos dados: matriz regiões × linhagens, localidades-tipo, habitat e a completude de cada campo.",
+        "filters_title": "Como os filtros funcionam",
+        "filters1": "Clique em uma barra, segmento ou célula para filtrar; clique de novo para remover o filtro. Os filtros ativos aparecem como etiquetas acima dos gráficos e podem ser removidos um a um.",
+        "filters2": "Valores do mesmo gráfico se combinam com OU (Mycenoid ou Omphalotus); gráficos diferentes se combinam com E. As estruturas luminescentes são a exceção: selecionar “micélio: luminescente” e “basidioma: luminescente” exige as duas.",
+        "filters3": "Cada gráfico ignora o próprio filtro, para que as alternativas continuem visíveis. As barras cinza mostram a coleção inteira; a parte colorida é o que resta com os demais filtros.",
+        "reading_title": "Lendo os dados corretamente",
+        "reading1": "“Sem registro” não é “não luminescente”. Uma estrutura sem registro não foi avaliada; só “não luminescente” é uma observação negativa.",
+        "reading2": "Todos os fungos bioluminescentes compartilham a mesma luciferina (3-hidroxi-hispidina); por isso os dashboards comparam linhagens e as estruturas onde a luz é emitida, não tipos de luciferina.",
+        "reading3": "O gráfico de completude classifica cada campo como Bom (≥ 75% preenchido), Parcial (25–74%) ou Lacuna (< 25%). Os campos de habitat ainda são escassos; trate os gráficos de habitat como preliminares.",
+        "export_title": "Exportação e citação",
+        "export1": "Exportar CSV ou JSON baixa as espécies da seleção atual com taxonomia, as seis estruturas (yes / no / vazio = sem registro), regiões, habitat e identificadores externos. O arquivo JSON também registra os filtros e a versão dos dados.",
+        "export2": "Os botões SVG e PNG de cada gráfico exportam a figura com o título, os filtros ativos e a fonte dos dados escritos na própria imagem.",
+        "export3": "Ao citar, informe a versão e a data do snapshot exibidas no topo da página e os filtros usados.",
+        "freshness": "Os dashboards leem o snapshot público mais recente do banco. Alterações aprovadas depois da data do snapshot só aparecem quando um novo snapshot é publicado."
       }
     }
   }

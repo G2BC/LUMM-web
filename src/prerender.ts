@@ -11,6 +11,7 @@ type HeadElement = {
 const ROUTES = [
   "/",
   "/pt",
+  "/pt/especies",
   "/pt/explorar",
   "/pt/sobre",
   "/pt/publicacoes",
@@ -18,6 +19,7 @@ const ROUTES = [
   "/pt/contato",
   "/pt/colaboradores",
   "/en",
+  "/en/especies",
   "/en/explorar",
   "/en/sobre",
   "/en/publicacoes",
@@ -29,17 +31,19 @@ const ROUTES = [
 const TITLES: Record<string, string> = {
   "/": "LUMM - Banco de dados sobre fungos luminescentes",
   "/pt": "LUMM - Banco de dados sobre fungos luminescentes",
-  "/pt/explorar": "Explorar espécies - LUMM",
+  "/pt/especies": "Espécies - LUMM",
+  "/pt/explorar": "Explorar: dashboards de pesquisa - LUMM",
   "/pt/sobre": "Sobre o projeto - LUMM",
   "/pt/publicacoes": "Publicações - LUMM",
-  "/pt/distribuicao": "Distribuição geográfica - LUMM",
+  "/pt/distribuicao": "Mapa de distribuição - LUMM",
   "/pt/contato": "Contato - LUMM",
   "/pt/colaboradores": "Colaboradores - LUMM",
   "/en": "LUMM - Luminescent mushrooms database",
-  "/en/explorar": "Explore species - LUMM",
+  "/en/especies": "Species - LUMM",
+  "/en/explorar": "Explore: research dashboards - LUMM",
   "/en/sobre": "About the project - LUMM",
   "/en/publicacoes": "Publications - LUMM",
-  "/en/distribuicao": "Geographic distribution - LUMM",
+  "/en/distribuicao": "Distribution map - LUMM",
   "/en/contato": "Contact - LUMM",
   "/en/colaboradores": "Contributors - LUMM",
 };
@@ -48,19 +52,26 @@ const DESCRIPTIONS: Record<string, string> = {
   "/": "Plataforma de divulgação científica sobre fungos luminescentes com informações taxonômicas, distribuição e publicações",
   "/pt":
     "Plataforma de divulgação científica sobre fungos luminescentes com informações taxonômicas, distribuição e publicações",
+  "/pt/especies":
+    "Catálogo das espécies de fungos luminescentes, com busca por nome, classificação e filtros",
   "/pt/explorar":
-    "Catálogo para explorar espécies de fungos luminescentes por classificação e filtros",
+    "Dashboards interativos da coleção: filtros cruzados, classificação taxonômica e biogeografia, com exportação de dados e figuras",
   "/pt/sobre": "Conheça objetivos, equipe e contexto científico do projeto LUMM",
   "/pt/publicacoes": "Acesse publicações e referências científicas relacionadas ao projeto",
-  "/pt/distribuicao": "Visualize a distribuição geográfica das espécies registradas",
+  "/pt/distribuicao":
+    "Visualize a distribuição geográfica das espécies de fungos luminescentes registradas",
   "/pt/contato": "Envie dúvidas e contribua com novas informações científicas",
   "/pt/colaboradores": "Conheça as pessoas e instituições que constroem o LUMM",
   "/en":
     "Scientific outreach platform about luminescent mushrooms with taxonomy, distribution and publications",
-  "/en/explorar": "Catalog to explore luminescent mushroom species with filters and classification",
+  "/en/especies":
+    "Catalog of luminescent mushroom species, with search by name, classification and filters",
+  "/en/explorar":
+    "Interactive dashboards of the collection: crossfilters, taxonomic classification and biogeography, with data and figure export",
   "/en/sobre": "Learn about the goals, team and scientific context behind LUMM",
   "/en/publicacoes": "Browse publications and scientific references related to the project",
-  "/en/distribuicao": "View the geographic distribution of recorded species",
+  "/en/distribuicao":
+    "View the geographic distribution of the recorded luminescent mushroom species",
   "/en/contato": "Send questions and contribute new scientific information",
   "/en/colaboradores": "Meet the people and institutions building LUMM",
 };
@@ -70,19 +81,21 @@ const BASE_URL = (import.meta.env.VITE_SITE_URL || "https://lumm.uneb.br").repla
 const BREADCRUMB_LABELS = {
   pt: {
     home: "Início",
-    explorar: "Explorar espécies",
+    especies: "Espécies",
+    explorar: "Explorar",
     sobre: "Sobre o projeto",
     publicacoes: "Publicações",
-    distribuicao: "Distribuição geográfica",
+    distribuicao: "Mapa de distribuição",
     contato: "Contato",
     colaboradores: "Colaboradores",
   },
   en: {
     home: "Home",
-    explorar: "Explore species",
+    especies: "Species",
+    explorar: "Explore",
     sobre: "About the project",
     publicacoes: "Publications",
-    distribuicao: "Geographic distribution",
+    distribuicao: "Distribution map",
     contato: "Contact",
     colaboradores: "Contributors",
   },
