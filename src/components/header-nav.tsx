@@ -12,6 +12,7 @@ import {
 
 const mainLinks = [
   { path: "/", label: "header.home" },
+  { path: "/especies", label: "header.species" },
   { path: "/distribuicao", label: "header.distribution" },
   { path: "/explorar", label: "header.explore" },
 ];

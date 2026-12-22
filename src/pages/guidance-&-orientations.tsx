@@ -260,6 +260,65 @@ export default function GuidancePage() {
           </div>
         </div>
       </section>
+
+      <section id="dashboards" className="pt-24">
+        <div className="mb-10">
+          <h2 className="text-3xl font-medium text-white mb-4">{t("guidance.dashboards.title")}</h2>
+          <div className="h-1 w-12 bg-[#00c000] rounded-full" />
+        </div>
+
+        <p className="mb-12 text-lg leading-relaxed">{t("guidance.dashboards.intro")}</p>
+
+        <div className="grid md:grid-cols-2 gap-x-12 gap-y-16">
+          <div>
+            <h3 className="text-xl text-white mb-5 uppercase tracking-wider">
+              {t("guidance.dashboards.views_title")}
+            </h3>
+            <ul className="list-disc pl-4 space-y-3 text-white text-lg leading-relaxed">
+              <li>{t("guidance.dashboards.view1")}</li>
+              <li>{t("guidance.dashboards.view2")}</li>
+              <li>{t("guidance.dashboards.view3")}</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xl text-white mb-5 uppercase tracking-wider">
+              {t("guidance.dashboards.filters_title")}
+            </h3>
+            <ul className="list-disc pl-4 space-y-3 text-white text-lg leading-relaxed">
+              <li>{t("guidance.dashboards.filters1")}</li>
+              <li>{t("guidance.dashboards.filters2")}</li>
+              <li>{t("guidance.dashboards.filters3")}</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xl text-white mb-5 uppercase tracking-wider">
+              {t("guidance.dashboards.reading_title")}
+            </h3>
+            <ul className="list-disc pl-4 space-y-3 text-white text-lg leading-relaxed">
+              <li>{t("guidance.dashboards.reading1")}</li>
+              <li>{t("guidance.dashboards.reading2")}</li>
+              <li>{t("guidance.dashboards.reading3")}</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xl text-white mb-5 uppercase tracking-wider">
+              {t("guidance.dashboards.export_title")}
+            </h3>
+            <ul className="list-disc pl-4 space-y-3 text-white text-lg leading-relaxed">
+              <li>{t("guidance.dashboards.export1")}</li>
+              <li>{t("guidance.dashboards.export2")}</li>
+              <li>{t("guidance.dashboards.export3")}</li>
+            </ul>
+          </div>
+        </div>
+
+        <p className="mt-12 text-base leading-relaxed text-white/80">
+          {t("guidance.dashboards.freshness")}
+        </p>
+      </section>
     </main>
   );
 }

@@ -26,7 +26,7 @@ export function Hero() {
             {t("home.hero.description.second_block")}
           </h2>
           <Button
-            onClick={() => navigate(`/${lang ?? DEFAULT_LOCALE}/explorar`)}
+            onClick={() => navigate(`/${lang ?? DEFAULT_LOCALE}/especies`)}
             className="hero-reveal hero-reveal-3 h-12 lg:max-w-[220px] max-w-[145px] mt-8"
           >
             {t("home.hero.cta")}

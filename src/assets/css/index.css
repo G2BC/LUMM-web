@@ -50,6 +50,7 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   --font-syne: "Syne", sans-serif;
+  --lumm-link: #118a2a;
 }
 
 * {
@@ -99,6 +100,7 @@ body {
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-lumm-link: var(--lumm-link);
 }
 
 .dark {
@@ -133,6 +135,7 @@ body {
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: #00c000;
+  --lumm-link: #4fd16a;
 }
 
 @layer base {
@@ -148,6 +151,20 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/*
+ * Light chart tokens for figure export (research dashboards): an exported SVG/PNG is always a
+ * light figure, even when the page is dark. Applied only while the figure is built.
+ */
+.chart-theme-light {
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --border: oklch(0.922 0 0);
+  --lumm-link: #118a2a;
 }
 
 .scrollbar-hide {
@@ -206,7 +223,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .hero-reveal,
   .hero-image-reveal {
     opacity: 1;
